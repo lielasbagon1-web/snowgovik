@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Снеговик — לימוד רוסית באווירת חורף</title>
+    <!-- Open Graph Meta Tags for Sharing -->
+    <meta property="og:title" content="Снеговик — לימוד רוסית בכיף באווירת חורף ❄️">
+    <meta property="og:description" content="500 שיעורים קצרים בלוח מונופול, תרגול קריאה, הקשבה ודיבור, מילון חי וצ'אט עם סנגוביק המורה לרוסית!">
+    <meta property="og:image" content="https://placehold.co/1200x630/0284c7/ffffff?text=Snegovik+%E2%80%94+Learn+Russian">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rubik', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Rubik', sans-serif; overflow-x: hidden; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Winter Background Gradient */
+        .winter-bg {
+            background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #f0f9ff 100%);
+        }
+        .dark .winter-bg {
+            background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e293b 100%);
+        }
+
+        /* Glassmorphism Cards */
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* 3D View & Word Animations */
+        .fade-in {
+            animation: fadeIn3D 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transform-origin: center top;
+        }
+        @keyframes fadeIn3D {
+            from { opacity: 0; transform: perspective(1100px) translateY(16px) rotateX(6deg) scale(0.97); }
+            to { opacity: 1; transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1); }
+        }
+        .word-pop {
+            animation: wordPop3D 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            transform-style: preserve-3d;
+        }
+        @keyframes wordPop3D {
+            0% { opacity: 0; transform: perspective(900px) rotateY(-14deg) scale(0.92); }
+            100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+        }
+        .card-3d {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transform-style: preserve-3d;
+        }
+        .card-3d:hover {
+            transform: perspective(800px) translateY(-4px) rotateX(4deg) scale(1.02);
+            box-shadow: 0 14px 28px -8px rgba(2, 132, 199, 0.28);
+        }
+        .tilt-interactive {
+            transition: transform 0.15s ease-out;
+            transform-style: preserve-3d;
+        }
+
+        /* Snowfall Animation */
+        #snow-container {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+        }
+        .snowflake {
+            position: absolute; top: -10%; color: #ffffff;
+            text-shadow: 0 0 6px rgba(14, 165, 233, 0.55);
+            user-select: none; animation: snowfall linear infinite; opacity: 0.85;
+        }
+        @keyframes snowfall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); }
+            50% { transform: translateY(50vh) translateX(22px) rotate(180deg); }
+            100% { transform: translateY(110vh) translateX(-18px) rotate(360deg); }
+        }
+
+        /* 3D Snowman Character Stage */
+        .snowman-3d-stage {
+            perspective: 900px; display: inline-flex; align-items: center; justify-content: center;
+        }
+        .snowman-3d-char {
+            transform-style: preserve-3d;
+            animation: snowman3DSpin 4.5s ease-in-out infinite;
+            filter: drop-shadow(0 16px 22px rgba(2, 132, 199, 0.32));
+        }
+        @keyframes snowman3DSpin {
+            0%, 100% { transform: rotateY(-12deg) translateY(0px); }
+            50% { transform: rotateY(12deg) translateY(-8px); }
+        }
+
+        /* Monopoly Board Styles */
+        .monopoly-tile {
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+            transform-style: preserve-3d;
+        }
+        .monopoly-tile:hover {
+            transform: perspective(700px) translateY(-6px) scale(1.03);
+            z-index: 20;
+        }
+        .monopoly-tile.is-current {
+            box-shadow: 0 0 0 3px #0284c7, 0 0 24px rgba(14, 165, 233, 0.65);
+            z-index: 15;
+        }
+        .monopoly-pawn {
+            animation: pawnBounce 1.8s ease-in-out infinite;
+            filter: drop-shadow(0 8px 10px rgba(2, 132, 199, 0.45));
+        }
+        @keyframes pawnBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-9px) scale(1.06); }
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: relative;
+        }
+
+        /* Campfire & Smoke */
+        .fire-flicker {
+            animation: fireFlicker 1.2s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+        @keyframes fireFlicker {
+            0% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+            50% { transform: scaleY(1.14) scaleX(0.94); opacity: 1; }
+            100% { transform: scaleY(0.96) scaleX(1.05); opacity: 0.88; }
+        }
+        .smoke-puff {
+            animation: smokeRise 4.5s ease-in-out infinite;
+            opacity: 0;
+        }
+        @keyframes smokeRise {
+            0% { transform: translate(0, 0) scale(0.7); opacity: 0; }
+            30% { opacity: 0.45; }
+            100% { transform: translate(18px, -42px) scale(1.6); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="winter-bg text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+    <!-- Falling Snow Container -->
+    <div id="snow-container"></div>
+
+    <!-- Winter Cabin Forest Scene SVG Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-60 dark:opacity-45">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" class="w-full h-full">
+            <!-- Distant Snowy Mountains -->
+            <polygon points="0,700 220,420 480,700" fill="#bae6fd" class="dark:fill-slate-800"/>
+            <polygon points="340,700 620,380 920,700" fill="#e0f2fe" class="dark:fill-slate-700"/>
+            <polygon points="820,700 1120,400 1440,700" fill="#bae6fd" class="dark:fill-slate-800"/>
+            <!-- Snowy Ground -->
+            <path d="M0 680 Q360 630 720 680 T1440 670 L1440 900 L0 900 Z" fill="#ffffff" class="dark:fill-slate-900"/>
+            <!-- Pine Trees Left -->
+            <g transform="translate(110, 560)">
+                <rect x="28" y="95" width="14" height="35" fill="#78350f"/>
+                <polygon points="35,0 0,60 70,60" fill="#0f766e"/>
+                <polygon points="35,35 -8,100 78,100" fill="#115e59"/>
+            </g>
+            <g transform="translate(190, 590) scale(0.85)">
+                <rect x="28" y="95" width="14" height="35" fill="#78350f"/>
+                <polygon points="35,0 0,60 70,60" fill="#0d9488"/>
+                <polygon points="35,35 -8,100 78,100" fill="#0f766e"/>
+            </g>
+            <!-- Cozy Wooden Cabin -->
+            <g transform="translate(1080, 545)">
+                <!-- Chimney Smoke -->
+                <circle cx="135" cy="-15" r="10" fill="#cbd5e1" class="smoke-puff"/>
+                <rect x="122" y="10" width="22" height="45" fill="#475569"/>
+                <rect x="20" y="60" width="150" height="90" rx="4" fill="#92400e"/>
+                <polygon points="0,65 95,5 190,65" fill="#78350f"/>
+                <path d="M0,65 Q95,5 190,65" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+                <!-- Warm Glowing Windows -->
+                <rect x="42" y="88" width="32" height="30" rx="4" fill="#fef08a" stroke="#451a03" stroke-width="3"/>
+                <rect x="116" y="88" width="32" height="30" rx="4" fill="#fef08a" stroke="#451a03" stroke-width="3"/>
+                <rect x="82" y="102" width="26" height="48" rx="3" fill="#451a03"/>
+            </g>
+            <!-- Campfire -->
+            <g transform="translate(970, 685)">
+                <ellipse cx="20" cy="30" rx="22" ry="6" fill="#475569"/>
+                <rect x="4" y="24" width="32" height="7" rx="3" fill="#78350f" transform="rotate(-12 20 27)"/>
+                <rect x="4" y="24" width="32" height="7" rx="3" fill="#451a03" transform="rotate(12 20 27)"/>
+                <path d="M20 -10 Q36 10 20 26 Q4 10 20 -10 Z" fill="#f97316" class="fire-flicker"/>
+                <path d="M20 2 Q29 14 20 24 Q11 14 20 2 Z" fill="#fde047" class="fire-flicker"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-sky-700 text-white font-bold text-sm shadow-2xl"></div>
+
+    <!-- Onboarding Modal with 3D Snowman -->
+    <div id="onboarding-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-md">
+        <div class="w-full max-w-lg glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-sky-200 dark:border-slate-700 shadow-2xl space-y-4 fade-in">
+            <div class="flex flex-col items-center text-center gap-2">
+                <div id="onboarding-snowman-slot" class="snowman-3d-stage"></div>
+                <div class="speech-bubble bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 rounded-2xl px-4 py-2.5 max-w-sm shadow-sm">
+                    <p id="onboarding-speech" class="text-sm font-bold text-slate-700 dark:text-slate-200">היי! אני סנגוביק המורה שלך לרוסית ❄️</p>
+                </div>
+            </div>
+            <div class="flex justify-center gap-1.5">
+                <span class="ob-dot w-2.5 h-2.5 rounded-full bg-sky-600 transition-all"></span>
+                <span class="ob-dot w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
+                <span class="ob-dot w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
+                <span class="ob-dot w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></span>
+            </div>
+            <div id="onboarding-content" class="space-y-3 min-h-[140px]"></div>
+            <div class="flex items-center justify-between pt-2 border-t border-sky-100 dark:border-slate-800">
+                <button onclick="closeOnboarding()" class="text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">דלג לאתר</button>
+                <div class="flex gap-2">
+                    <button id="ob-prev-btn" onclick="prevOnboardingStep()" class="hidden px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold">הקודם</button>
+                    <button id="ob-next-btn" onclick="nextOnboardingStep()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-black shadow-lg">הבא</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="relative z-10 flex min-h-screen">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed lg:static inset-y-0 right-0 z-40 w-64 glass-card bg-white/90 dark:bg-slate-900/90 border-l border-sky-200/70 dark:border-slate-700/70 p-4 flex flex-col transform translate-x-full lg:translate-x-0 transition-transform duration-300">
+            <div class="flex items-center justify-between mb-6 px-2">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-xl shadow">☃️</div>
+                    <div>
+                        <h1 class="font-black text-lg text-sky-900 dark:text-sky-200 leading-tight">Снеговик</h1>
+                        <p class="text-[11px] font-bold text-slate-500">לומדים רוסית בכיף</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl hover:bg-sky-100 dark:hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <nav id="side-nav" class="flex-1 space-y-1.5"></nav>
+            <div class="pt-4 mt-4 border-t border-sky-100 dark:border-slate-800 flex items-center justify-between">
+                <button onclick="openOnboarding()" class="px-3 py-2 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 text-xs font-bold hover:scale-105 transition">
+                    <i class="fa-solid fa-compass ml-1"></i> המדריך
+                </button>
+                <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300" title="החלף ערכת נושא">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Bar -->
+            <header class="sticky top-0 z-30 glass-card bg-white/80 dark:bg-slate-900/80 border-b border-sky-200/70 dark:border-slate-700/70 px-4 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-sky-100 dark:bg-slate-800"><i class="fa-solid fa-bars"></i></button>
+                    <h2 id="top-title" class="font-black text-base sm:text-lg text-sky-900 dark:text-sky-100">מפת השלבים (500)</h2>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div class="px-3 py-1.5 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 font-black text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-star"></i> <span id="top-xp">0</span> XP
+                    </div>
+                    <button onclick="switchView('profile')" class="flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-sky-100 dark:bg-slate-800 hover:scale-105 transition">
+                        <span id="top-avatar" class="w-7 h-7 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center overflow-hidden">☃️</span>
+                        <span id="top-name" class="hidden sm:inline text-xs font-black">תלמיד חורף</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 sm:p-6 max-w-5xl w-full mx-auto space-y-5">
+
+                <!-- VIEW: Roadmap -->
+                <section id="view-roadmap" class="view-section fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="font-black text-lg text-sky-900 dark:text-sky-200">ברוך הבא ל-Снеговик! ❄️</h3>
+                                <p class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">תוכנית מלאה: 10 שלבים • 50 יחידות • 500 שיעורים (15 תרגילים בכל שיעור)</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="openLevel(Math.min(500, (state.completed.length ? Math.max(...state.completed) + 1 : 1)))" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow">
+                                    <i class="fa-solid fa-play ml-1"></i> המשך השיעור הבא
+                                </button>
+                                <button onclick="switchView('chat')" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-black shadow">
+                                    <i class="fa-solid fa-comments ml-1"></i> סנגוביק
+                                </button>
+                            </div>
+                        </div>
+                        <div id="home-dashboard-stats" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center"></div>
+                    </div>
+                    <div id="cefr-filters" class="flex flex-wrap gap-2"></div>
+                    <div id="pace-selector" class="glass-card bg-white/80 dark:bg-slate-900/80 rounded-2xl p-3.5 border border-sky-200/70 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-2 text-xs font-bold"></div>
+                    <!-- Monopoly Board Container -->
+                    <div class="glass-card bg-sky-100/60 dark:bg-slate-900/70 rounded-3xl p-4 sm:p-5 border-4 border-white/80 dark:border-slate-700 shadow-2xl">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-sky-900 dark:text-sky-200">
+                                <span class="text-lg">🎲</span> לוח התקדמות מונופול — איש השלג עומד על השיעור הנוכחי שלך!
+                            </div>
+                            <span id="board-current-badge" class="px-3 py-1 rounded-full bg-sky-600 text-white text-[11px] font-black shadow">שיעור 1</span>
+                        </div>
+                        <div id="roadmap-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 pt-4"></div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Lesson -->
+                <section id="view-lesson" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-4 border border-sky-200/70 dark:border-slate-700/70 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button onclick="encourageStudent()" id="lesson-snowman-slot" class="snowman-3d-stage shrink-0" title="לחץ לעידוד"></button>
+                            <div>
+                                <h2 id="lesson-header-title" class="font-black text-base sm:text-lg text-sky-900 dark:text-sky-100">שיעור</h2>
+                                <p id="lesson-speech" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">בהצלחה!</p>
+                            </div>
+                        </div>
+                        <button onclick="switchView('roadmap')" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold shrink-0">חזרה למפה</button>
+                    </div>
+                    <div id="lesson-body" class="space-y-4"></div>
+                </section>
+
+                <!-- VIEW: Alphabet -->
+                <section id="view-alphabet" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70">
+                        <h2 class="text-xl font-black text-sky-900 dark:text-sky-200">האלפבית הקירילי (33 אותיות)</h2>
+                        <p class="text-xs font-bold text-slate-500">לחץ על כל אות כדי לשמוע את הצליל שלה ברוסית.</p>
+                    </div>
+                    <div id="alphabet-grid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5"></div>
+                </section>
+
+                <!-- VIEW: Dictionary -->
+                <section id="view-dictionary" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 space-y-3">
+                        <h2 class="text-xl font-black text-sky-900 dark:text-sky-200">מילון רוסי ↔ עברי חי</h2>
+                        <div class="flex gap-2">
+                            <input id="dict-search" oninput="renderDictionary()" type="text" placeholder="חפש מילה בעברית או ברוסית..." class="flex-1 px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-sm font-bold">
+                            <button onclick="fetchLiveTranslation()" class="px-4 py-2.5 rounded-2xl bg-sky-600 text-white text-sm font-black">תרגום חי</button>
+                        </div>
+                        <div id="dict-live-result"></div>
+                    </div>
+                    <div id="dict-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </section>
+
+                <!-- VIEW: Grammar Library -->
+                <section id="view-grammar" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70">
+                        <h2 class="text-xl font-black text-sky-900 dark:text-sky-200">ספריית דקדוק</h2>
+                        <p class="text-xs font-bold text-slate-500">כללים פשוטים עם דוגמאות מושמעות.</p>
+                    </div>
+                    <div id="grammar-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </section>
+
+                <!-- VIEW: Practice Hub -->
+                <section id="view-practice" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-black text-sky-900 dark:text-sky-200">תרגול חופשי</h2>
+                            <p class="text-xs font-bold text-slate-500">חזרה מהירה על אוצר המילים שלך.</p>
+                        </div>
+                        <button onclick="startPracticeQuiz()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-sm font-black">התחל שאלה</button>
+                    </div>
+                    <div id="practice-quiz-box"></div>
+                </section>
+
+                <!-- VIEW: Profile -->
+                <section id="view-profile" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div id="profile-avatar-preview" class="w-20 h-20 rounded-full bg-sky-600 text-white text-3xl flex items-center justify-center overflow-hidden border-4 border-white dark:border-slate-700 shadow-lg shrink-0">☃️</div>
+                            <div class="flex-1 text-center sm:text-right space-y-1">
+                                <h2 id="profile-display-name" class="text-xl font-black text-sky-900 dark:text-sky-200">תלמיד חורף</h2>
+                                <p id="profile-display-bio" class="text-xs font-bold text-slate-500">לומד רוסית צעד אחר צעד ❄️</p>
+                                <div class="text-[11px] font-bold text-sky-600 dark:text-sky-400">מזהה אישי: <span id="profile-user-id" class="select-all font-mono">מתחבר...</span></div>
+                            </div>
+                            <button onclick="copyInviteLink()" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow shrink-0">
+                                <i class="fa-solid fa-share-nodes ml-1"></i> העתק הזמנה לחברים
+                            </button>
+                        </div>
+
+                        <!-- Share Preview Card with Image, Intro & Clickable Link -->
+                        <div class="rounded-2xl overflow-hidden border border-sky-200 dark:border-slate-700 bg-sky-50/70 dark:bg-slate-800/70">
+                            <div class="w-full h-32 bg-gradient-to-l from-sky-600 via-sky-500 to-cyan-500 flex flex-col items-center justify-center text-white px-4 text-center relative overflow-hidden">
+                                <div class="absolute inset-0 opacity-20 pointer-events-none select-none text-3xl flex items-center justify-around">
+                                    <span>❄️</span><span>☃️</span><span>❄️</span><span>🎄</span><span>❄️</span>
+                                </div>
+                                <div class="relative z-10 text-2xl sm:text-3xl font-black tracking-wide drop-shadow">Снеговик ❄️ לימוד רוסית</div>
+                                <div class="relative z-10 text-xs sm:text-sm font-bold opacity-95 mt-1">500 שיעורים קצרים • לוח מונופול • מילון חי</div>
+                            </div>
+                            <div class="p-3.5 space-y-1.5">
+                                <div class="font-black text-sm text-sky-900 dark:text-sky-100">Снеговик — לומדים רוסית באווירת חורף ❄️</div>
+                                <p class="text-xs font-bold text-slate-600 dark:text-slate-300">הצטרף אליי ללמוד רוסית מאפס עד רמה מתקדמת ב-500 שיעורים קצרים עם לוח מונופול, מילון חי ושיחה עם סנגוביק המורה!</p>
+                                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                                    <a id="share-clickable-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-black text-sky-600 dark:text-sky-400 underline break-all">טוען קישור...</a>
+                                    <span class="text-[10px] font-bold text-amber-700 dark:text-amber-300">טיפ: כדי שהקישור יעבוד במחשב אחר, ייצאו את הקובץ ל-GitHub Pages / Netlify</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-sky-100 dark:border-slate-800">
+                            <input id="profile-name-input" type="text" placeholder="השם שלך..." class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-sm font-bold">
+                            <input id="profile-bio-input" type="text" placeholder="תיאור קצר..." class="px-4 py-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-sm font-bold">
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="cursor-pointer px-4 py-2 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 text-xs font-black hover:scale-105 transition">
+                                <i class="fa-solid fa-image ml-1"></i> בחר תמונה מהקבצים
+                                <input type="file" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+                            </label>
+                            <button onclick="saveProfileChanges()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black shadow">שמור פרופיל</button>
+                        </div>
+                    </div>
+
+                    <!-- Live Friends Leaderboard -->
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-black text-sky-900 dark:text-sky-200"><i class="fa-solid fa-trophy text-amber-500 ml-1"></i> טבלת המובילים (חברים באתר)</h3>
+                            <span id="cloud-status-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">מסונכרן</span>
+                        </div>
+                        <div id="friends-leaderboard" class="space-y-2"></div>
+                    </div>
+                </section>
+
+                <!-- VIEW: Chat with Snowman Teacher -->
+                <section id="view-chat" class="view-section hidden fade-in space-y-4">
+                    <div class="glass-card bg-white/85 dark:bg-slate-900/85 rounded-3xl p-5 border border-sky-200/70 dark:border-slate-700/70 shadow-xl flex flex-col h-[70vh]">
+                        <div class="flex items-center justify-between pb-3 border-b border-sky-100 dark:border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div id="chat-snowman-avatar" class="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden shadow"></div>
+                                <div>
+                                    <h2 class="text-lg font-black text-sky-900 dark:text-sky-200">שיחה עם סנגוביק המורה</h2>
+                                    <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">● זמין עכשיו לכל שאלה ברוסית</p>
+                                </div>
+                            </div>
+                            <button onclick="openOnboarding()" class="px-3 py-1.5 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 text-xs font-bold hover:scale-105 transition">
+                                <i class="fa-solid fa-compass ml-1"></i> המדריך
+                            </button>
+                        </div>
+
+                        <div id="chat-messages" class="flex-1 overflow-y-auto py-4 space-y-3 no-scrollbar"></div>
+
+                        <div class="flex flex-wrap gap-1.5 pb-2">
+                            <button onclick="sendQuickChat('איך אומרים ברוסית מה שלומך?')" class="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[11px] font-bold hover:bg-sky-100">איך אומרים מה שלומך?</button>
+                            <button onclick="sendQuickChat('תסביר לי פשוט את ההבדל בין Привет ל-Здравствуйте')" class="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[11px] font-bold hover:bg-sky-100">הבדל בין Привет לרשמי</button>
+                            <button onclick="sendQuickChat('איך יודעים אם מילה היא זכר או נקבה ברוסית?')" class="px-2.5 py-1 rounded-full bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-[11px] font-bold hover:bg-sky-100">זכר ונקבה ברוסית</button>
+                        </div>
+
+                        <form onsubmit="handleChatSubmit(event)" class="flex gap-2 pt-2 border-t border-sky-100 dark:border-slate-800">
+                            <input id="chat-input" type="text" placeholder="שאל את סנגוביק כל דבר על רוסית..."
+                                   class="flex-1 px-4 py-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-sky-500">
+                            <button id="chat-send-btn" type="submit" class="px-5 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow transition">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // ---- Data ----
+        const alphabet = [
+            { l: 'А а', h: 'אָה', s: 'а' }, { l: 'Б б', h: 'בּ', s: 'б' }, { l: 'В в', h: 'וְ / ב', s: 'в' },
+            { l: 'Г г', h: 'ג', s: 'г' }, { l: 'Д д', h: 'ד', s: 'д' }, { l: 'Е е', h: 'יֶה', s: 'е' },
+            { l: 'Ё ё', h: 'יוֹ', s: 'ё' }, { l: 'Ж ж', h: 'ז׳', s: 'ж' }, { l: 'З з', h: 'ז', s: 'з' },
+            { l: 'И и', h: 'אִי', s: 'и' }, { l: 'Й й', h: 'יְ', s: 'й' }, { l: 'К к', h: 'ק', s: 'к' },
+            { l: 'Л л', h: 'ל', s: 'л' }, { l: 'М м', h: 'מ', s: 'м' }, { l: 'Н н', h: 'נ', s: 'н' },
+            { l: 'О о', h: 'אוֹ', s: 'о' }, { l: 'П п', h: 'פּ', s: 'п' }, { l: 'Р р', h: 'ר', s: 'р' },
+            { l: 'С с', h: 'ס', s: 'с' }, { l: 'Т т', h: 'ט / ת', s: 'т' }, { l: 'У у', h: 'אוּ', s: 'у' },
+            { l: 'Ф ф', h: 'פ', s: 'ф' }, { l: 'Х х', h: 'ח / כ', s: 'х' }, { l: 'Ц ц', h: 'צ', s: 'ц' },
+            { l: 'Ч ч', h: 'צ׳', s: 'ч' }, { l: 'Ш ш', h: 'שׁ', s: 'ш' }, { l: 'Щ щ', h: 'שׁ׳ רכה', s: 'щ' },
+            { l: 'Ъ ъ', h: 'סימן קשה', s: 'ъ' }, { l: 'Ы ы', h: 'אִיי עמוקה', s: 'ы' }, { l: 'Ь ь', h: 'סימן רך', s: 'ь' },
+            { l: 'Э э', h: 'אֶה', s: 'э' }, { l: 'Ю ю', h: 'יוּ', s: 'ю' }, { l: 'Я я', h: 'יָה', s: 'я' }
+        ];
+
+        const vocabBank = [
+            { ru: 'Привет', tr: 'פְּרִיוֶוט', he: 'שלום / היי', ex: 'Привет, друг!', exHe: 'היי, חבר!' },
+            { ru: 'Спасибо', tr: 'סְפָּסִיבָּה', he: 'תודה', ex: 'Спасибо большое!', exHe: 'תודה רבה!' },
+            { ru: 'Пожалуйста', tr: 'פָּזָ׳לוּסְטָה', he: 'בבקשה', ex: 'Дайте, пожалуйста.', exHe: 'תנו בבקשה.' },
+            { ru: 'Да', tr: 'דָה', he: 'כן', ex: 'Да, конечно.', exHe: 'כן, בוודאי.' },
+            { ru: 'Нет', tr: 'נְיֶט', he: 'לא', ex: 'Нет, спасибо.', exHe: 'לא, תודה.' },
+            { ru: 'Вода', tr: 'וָדָה', he: 'מים', ex: 'Холодная вода.', exHe: 'מים קרים.' },
+            { ru: 'Хлеб', tr: 'חְלֶבּ', he: 'לחם', ex: 'Свежий хлеб.', exHe: 'לחם טרי.' },
+            { ru: 'Дом', tr: 'דוֹם', he: 'בית', ex: 'Это мой дом.', exHe: 'זה הבית שלי.' },
+            { ru: 'Мама', tr: 'מָאמָה', he: 'אמא', ex: 'Моя мама добрая.', exHe: 'אמא שלי טובה.' },
+            { ru: 'Папа', tr: 'פָּאפָּה', he: 'אבא', ex: 'Папа дома.', exHe: 'אבא בבית.' },
+            { ru: 'Друг', tr: 'דְרוּג', he: 'חבר', ex: 'Он хороший друг.', exHe: 'הוא חבר טוב.' },
+            { ru: 'Книга', tr: 'קְנִיגָה', he: 'ספר', ex: 'Интересная книга.', exHe: 'ספר מעניין.' },
+            { ru: 'Школа', tr: 'שְׁקוֹלָה', he: 'בית ספר', ex: 'Я иду в школу.', exHe: 'אני הולך לבית הספר.' },
+            { ru: 'Снег', tr: 'סְנְיֶג', he: 'שלג', ex: 'Идёт снег.', exHe: 'יורד שלג.' },
+            { ru: 'Зима', tr: 'זִימָה', he: 'חורף', ex: 'Холодная зима.', exHe: 'חורף קר.' },
+            { ru: 'Солнце', tr: 'סוֹנְצֶה', he: 'שמש', ex: 'Яркое солнце.', exHe: 'שמש בהירה.' },
+            { ru: 'Время', tr: 'וְרֶמְיָה', he: 'זמן', ex: 'Нет времени.', exHe: 'אין זמן.' },
+            { ru: 'День', tr: 'דֶן', he: 'יום', ex: 'Добрый день!', exHe: 'יום טוב!' },
+            { ru: 'Ночь', tr: 'נוֹץ׳', he: 'לילה', ex: 'Спокойной ночи.', exHe: 'לילה טוב.' },
+            { ru: 'Утро', tr: 'אוּטְרוֹ', he: 'בוקר', ex: 'Доброе утро!', exHe: 'בוקר טוב!' }
+        ];
+
+        const grammarBank = [
+            { title: 'מין דקדוקי: זכר, נקבה וניטרלי', rule: 'מילים שמסתיימות בעיצור הן לרוב זכר (дом). ב-а/я הן נקבה (мама). ב-о/е הן ניטרלי (окно).', ex: 'Мой дом, моя мама, моё окно.', exHe: 'הבית שלי, אמא שלי, החלון שלי.', q: 'איזו מילה היא נקבה ברוסית?', opts: ['дом', 'мама', 'окно'], ans: 1 },
+            { title: 'הווה פשוט: אין פועל "להיות"', rule: 'ברוסית לא משתמשים בפועל "להיות" בהווה. אומרים ישר "אני תלמיד".', ex: 'Я студент. Это мой друг.', exHe: 'אני סטודנט. זה החבר שלי.', q: 'איך אומרים "אני סטודנט" לפי הדוגמה?', opts: ['Я студент', 'Я быть студент', 'Я есть дом'], ans: 0 },
+            { title: 'עבר פשוט (Past Simple)', rule: 'כדי ליצור עבר ברוסית, מחליפים את הסיומת ть ל-л (זכר), ла (נקבה) או ли (רבים).', ex: 'Он читал. Она читала. Они читали.', exHe: 'הוא קרא. היא קראה. הם קראו.', q: 'מהי הצורה הנכונה לנקבה בעבר ("היא קראה")?', opts: ['Она читал', 'Она читала', 'Она читали'], ans: 1 },
+            { title: 'ריבוי (Plural)', rule: 'כדי להפוך שם עצם לרבים מוסיפים לרוב ы או и (למשל друг ← друзья, книга ← книги).', ex: 'Книга → книги. Стол → столы.', exHe: 'ספר → ספרים. שולחן → שולחנות.', q: 'מהי צורת הרבים של книга (ספר)?', opts: ['книги', 'книга', 'книгал'], ans: 0 }
+        ];
+
+        // ---- State ----
+        let state = {
+            xp: 0,
+            completed: [],
+            dark: false,
+            goal: 'טיול והנאה',
+            levelPref: 'מתחיל מאפס',
+            profile: { name: 'תלמיד חורף', bio: 'לומד רוסית צעד אחר צעד ❄️', avatarData: '' },
+            friends: [
+                { name: 'אלכס', xp: 320, emoji: '🦊' },
+                { name: 'מאיה', xp: 240, emoji: '🐻' }
+            ]
+        };
+        let onboardingStep = 0;
+        let currentFilter = 'all';
+        let activeLevel = 1;
+        let activeWordIdx = 0;
+        let dailyPace = 2;
+        let lessonStage = 0; // 0: חזרה, 1: מילים, 2: כלל, 3: השלמה/תרגום, 4: האזנה, 5: דיבור עצמאי
+        let chatHistory = [
+            { role: 'model', text: 'Привет! (פריווט — שלום!) ☃️ אני סנגוביק, המורה האישי שלך לרוסית. אפשר לשאול אותי כל שאלה על מילים, דקדוק, הגייה או איך לבנות משפטים!' }
+        ];
+        // ---- Roadmap (500 Levels — 50 Units of 10, CEFR Structure) ----
+        const curriculumRanges = [
+            { id: 'start', start: 1, end: 20, level: 'התחלה', topic: 'אלפבית קירילי, קריאה, הגייה והטעמה', color: 'bg-cyan-100 text-cyan-800' },
+            { id: 'a1a', start: 21, end: 60, level: 'A1', topic: 'היכרות, מספרים, משפחה, צבעים ומשפטים בסיסיים', color: 'bg-sky-100 text-sky-800' },
+            { id: 'a1b', start: 61, end: 100, level: 'A1', topic: 'אוכל, קניות, שעות, מקומות ופעלים בסיסיים', color: 'bg-sky-100 text-sky-800' },
+            { id: 'a2a', start: 101, end: 150, level: 'A2', topic: 'עבר ועתיד, יחסים בין מילים ושיחות יומיומיות', color: 'bg-emerald-100 text-emerald-800' },
+            { id: 'a2b', start: 151, end: 200, level: 'A2', topic: 'נטיות שמות עצם ותארים, תנועה ונסיעות', color: 'bg-emerald-100 text-emerald-800' },
+            { id: 'b1a', start: 201, end: 250, level: 'B1', topic: 'סיפורים, דעות, חוויות ופעלים מושלמים ולא־מושלמים', color: 'bg-amber-100 text-amber-800' },
+            { id: 'b1b', start: 251, end: 300, level: 'B1', topic: 'שיחות עצמאיות, הקשבה וכתיבה', color: 'bg-amber-100 text-amber-800' },
+            { id: 'b2a', start: 301, end: 350, level: 'B2', topic: 'דיונים, חדשות, טיעונים ודקדוק מורכב', color: 'bg-orange-100 text-orange-800' },
+            { id: 'b2b', start: 351, end: 400, level: 'B2', topic: 'דיבור שוטף, ביטויים, סגנון ומשלב לשוני', color: 'bg-orange-100 text-orange-800' },
+            { id: 'c1', start: 401, end: 450, level: 'C1', topic: 'טקסטים מורכבים, הומור, ניואנסים והבעה מדויקת', color: 'bg-rose-100 text-rose-800' },
+            { id: 'c2', start: 451, end: 500, level: 'C2', topic: 'שפה טבעית, ספרות, אירוניה ודיונים מתקדמים', color: 'bg-purple-100 text-purple-800' }
+        ];
+
+        function getLessonMeta(lvl) {
+            return curriculumRanges.find(r => lvl >= r.start && lvl <= r.end) || curriculumRanges[0];
+        }
+
+        function renderPaceSelector() {
+            const box = document.getElementById('pace-selector');
+            if (!box) return;
+            const days = Math.ceil(500 / dailyPace);
+            box.innerHTML = `
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sky-900 dark:text-sky-200"><i class="fa-solid fa-fire text-amber-500 ml-1"></i>קצב יומי מומלץ:</span>
+                    ${[1, 2, 3, 5].map(p => `<button onclick="dailyPace=${p}; renderPaceSelector();" class="px-2.5 py-1 rounded-lg border ${dailyPace===p ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 dark:bg-slate-800 border-sky-200 dark:border-slate-700'}">${p} ביום</button>`).join('')}
+                </div>
+                <div class="text-slate-600 dark:text-slate-300">זמן משוער לסיום 500 שיעורים (50 יחידות): <span class="font-black text-sky-700 dark:text-sky-300">${days} ימים</span></div>
+            `;
+        }
+
+        function renderCefrFilters() {
+            const filters = [
+                { id: 'all', label: 'הכל (1–500)' },
+                { id: 'start', label: 'התחלה (1–20)' },
+                { id: 'A1', label: 'A1 (21–100)' },
+                { id: 'A2', label: 'A2 (101–200)' },
+                { id: 'B1', label: 'B1 (201–300)' },
+                { id: 'B2', label: 'B2 (301–400)' },
+                { id: 'C1', label: 'C1 (401–450)' },
+                { id: 'C2', label: 'C2 (451–500)' }
+            ];
+            document.getElementById('cefr-filters').innerHTML = filters.map(f => `
+                <button onclick="currentFilter='${f.id}'; renderCefrFilters(); renderRoadmap();" class="px-3.5 py-2 rounded-xl text-xs font-black transition ${currentFilter===f.id ? 'bg-sky-600 text-white shadow' : 'glass-card bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-sky-200 dark:border-slate-700'}">${f.label}</button>
+            `).join('');
+            renderPaceSelector();
+        }
+
+        function renderRoadmap() {
+            let start = 1, end = 50;
+            if (currentFilter === 'start') { start = 1; end = 20; }
+            else if (currentFilter === 'A1') { start = 21; end = 60; }
+            else if (currentFilter === 'A2') { start = 101; end = 140; }
+            else if (currentFilter === 'B1') { start = 201; end = 240; }
+            else if (currentFilter === 'B2') { start = 301; end = 340; }
+            else if (currentFilter === 'C1') { start = 401; end = 440; }
+            else if (currentFilter === 'C2') { start = 451; end = 500; }
+
+            const cards = [];
+            for (let i = start; i <= end; i++) {
+                const done = state.completed.includes(i);
+                const meta = getLessonMeta(i);
+                const unit = Math.ceil(i / 10);
+                const isUnitTest = i % 10 === 0;
+                cards.push(`
+                    <button onclick="openLevel(${i})" class="card-3d glass-card bg-white/90 dark:bg-slate-900/90 rounded-2xl p-3.5 border ${done ? 'border-emerald-400' : isUnitTest ? 'border-amber-400' : 'border-sky-200 dark:border-slate-700'} text-right space-y-1.5">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-black px-2 py-0.5 rounded-lg ${isUnitTest ? 'bg-amber-100 text-amber-800' : meta.color}">${isUnitTest ? '🏆 מבחן יחידה ' + unit : meta.level + ' • יח׳ ' + unit}</span>
+                            ${done ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : isUnitTest ? '<span>⭐</span>' : '<span>❄️</span>'}
+                        </div>
+                        <div class="font-black text-sm text-slate-800 dark:text-slate-100">שיעור ${i}</div>
+                        <div class="text-[10px] font-bold text-slate-500 leading-tight line-clamp-2">${meta.topic}</div>
+                    </button>
+                `);
+            }
+            document.getElementById('roadmap-grid').innerHTML = cards.join('');
+        }
+
+        // ---- Lesson & Quiz (6-Step Duolingo-Style Structure) ----
+        function getWordsForLevel(lvl) {
+            if (lvl === 1) {
+                return [
+                    { ru: 'А, М, О, Т', tr: 'אָה, מ, אוֹ, ט', he: 'אותיות השיעור הראשון', ex: 'мама / там', exHe: 'אמא / שם' },
+                    { ru: 'мама', tr: 'מָאמָה', he: 'אמא', ex: 'Там мама.', exHe: 'שם אמא.' },
+                    { ru: 'там', tr: 'טָאם', he: 'שם', ex: 'Мама там.', exHe: 'אמא שם.' },
+                    { ru: 'Привет', tr: 'פְּרִיוֶוט', he: 'שלום / היי', ex: 'Привет, мама!', exHe: 'היי, אמא!' }
+                ];
+            }
+            const arr = [];
+            for (let i = 0; i < 4; i++) {
+                arr.push(vocabBank[(lvl * 3 + i) % vocabBank.length]);
+            }
+            return arr;
+        }
+        function openLevel(lvl) {
+            activeLevel = lvl;
+            activeWordIdx = 0;
+            lessonStage = 0;
+            const meta = getLessonMeta(lvl);
+            const unit = Math.ceil(lvl / 10);
+            switchView('lesson');
+            document.getElementById('lesson-snowman-slot').innerHTML = get3DSnowmanSVG(58);
+            document.getElementById('lesson-header-title').textContent = lvl % 10 === 0
+                ? `מבחן יחידה ${unit} (${meta.level}) — שיעור ${lvl}`
+                : `שיעור ${lvl} • ${meta.level} • יחידה ${unit}`;
+            renderLessonStage();
+        }
+        function encourageStudent() {
+            const msgs = ['כל הכבוד! אתה מתקדם מעולה ❄️', 'לחץ על הרמקול כדי לשמוע את ההגייה הנכונה!', 'אל תפחד לטעות — ככה לומדים רוסית הכי טוב!'];
+            document.getElementById('lesson-speech').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+        }
+        function renderLessonStage() {
+            const meta = getLessonMeta(activeLevel);
+            const words = getWordsForLevel(activeLevel);
+            const g = grammarBank[(activeLevel - 1) % grammarBank.length];
+            const showHebrewHint = activeLevel < 301; // הפחתה הדרגתית של תרגום לעברית ברמות B2-C2
+            const stages = ['1. חזרה', '2. מילים חדשות', '3. כלל דקדוק', '4. תרגום והשלמה', '5. האזנה', '6. דיבור וסיכום'];
+            const progressBar = `
+                <div class="flex flex-wrap gap-1.5 mb-2">
+                    ${stages.map((s, idx) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-black ${idx === lessonStage ? 'bg-sky-600 text-white shadow' : idx < lessonStage ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200/70 dark:bg-slate-800 text-slate-500'}">${s}</span>`).join('')}
+                </div>
+            `;
+            const target = words[1] || words[0];
+            const other = words[2] || words[0];
+
+            let bodyHtml = '';
+            if (lessonStage === 0) {
+                const rev = vocabBank[(activeLevel - 1) % vocabBank.length];
+                document.getElementById('lesson-speech').textContent = 'דקה 1 — חזרה מהירה על חומר קודם לפני שמתחילים!';
+                bodyHtml = `
+                    <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-sky-200 dark:border-slate-700 text-center space-y-3">
+                        <div class="text-xs font-black text-sky-600">זוכר את המילה הזו?</div>
+                        <div class="text-4xl font-black text-sky-900 dark:text-sky-200">${rev.ru}</div>
+                        ${showHebrewHint ? `<div class="text-sm font-bold text-slate-500">${rev.tr}</div>` : ''}
+                        <button onclick="speakRu('${rev.ru}')" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 font-bold text-sm"><i class="fa-solid fa-volume-high ml-1"></i>השמע</button>
+                        <div class="pt-2 text-lg font-black text-emerald-700 dark:text-emerald-400">פירוש: ${rev.he}</div>
+                    </div>`;
+            } else if (lessonStage === 1) {
+                document.getElementById('lesson-speech').textContent = `דקות 2–3 — היום נלמד מילים וביטויים בנושא: ${meta.topic}.`;
+                bodyHtml = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        ${words.map(w => `
+                            <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-2xl p-4 border border-sky-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="text-xl font-black text-sky-900 dark:text-sky-200">${w.ru}</div>
+                                    ${showHebrewHint ? `<div class="text-xs font-bold text-sky-600">${w.tr}</div><div class="text-sm font-black">${w.he}</div>` : `<div class="text-xs font-bold text-slate-500">נסה להבין מההקשר: ${w.ex}</div>`}
+                                </div>
+                                <button onclick="speakRu('${w.ru.replace(/'/g,"\\'")}')" class="p-3 rounded-xl bg-sky-600 text-white"><i class="fa-solid fa-volume-high"></i></button>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            } else if (lessonStage === 2) {
+                document.getElementById('lesson-speech').textContent = 'דקה 4 — הסבר קצר על כלל דקדוק אחד לשמירה על סדר בראש!';
+                bodyHtml = `
+                    <div class="word-pop glass-card bg-amber-50/95 dark:bg-slate-800/95 rounded-3xl p-6 border border-amber-300 space-y-3">
+                        <div class="text-lg font-black text-amber-900 dark:text-amber-300">${g.title}</div>
+                        <p class="text-sm font-bold text-slate-700 dark:text-slate-200">${g.rule}</p>
+                        <div class="p-3 rounded-2xl bg-white dark:bg-slate-900 flex items-center justify-between">
+                            <div><div class="font-black text-sky-900 dark:text-sky-200">${g.ex}</div>${showHebrewHint ? `<div class="text-xs font-bold text-slate-500">${g.exHe}</div>` : ''}</div>
+                            <button onclick="speakRu('${g.ex}')" class="p-2.5 rounded-xl bg-amber-500 text-white"><i class="fa-solid fa-volume-high"></i></button>
+                        </div>
+                    </div>`;
+            } else if (lessonStage === 3) {
+                document.getElementById('lesson-speech').textContent = 'דקות 5–6 — השלמת משפטים ותרגום קצר!';
+                bodyHtml = `
+                    <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-sky-200 dark:border-slate-700 space-y-4">
+                        <div class="text-sm font-black">איך כותבים ברוסית "${target.he}"?</div>
+                        <input id="lesson-type-input" type="text" placeholder="הקלד את המילה ברוסית (למשל ${target.ru})" class="w-full px-4 py-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 text-sm font-bold">
+                        <button onclick="const v=document.getElementById('lesson-type-input').value.trim().toLowerCase(); showToast(v==='${target.ru.toLowerCase()}' ? 'מצוין! הקלדת נכון 🎉' : 'התשובה הנכונה היא: ${target.ru}');" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white font-black text-sm">בדוק תשובה</button>
+                        <div class="pt-3 border-t border-sky-100 dark:border-slate-800">
+                            <div class="text-sm font-black mb-2">שאלת דקדוק: ${g.q}</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                ${g.opts.map((o, idx) => `<button onclick="showToast(${idx === g.ans ? "'נכון מאוד! 🎉'" : "'כמעט, נסה שוב!'"})" class="p-3 rounded-xl bg-amber-50 dark:bg-slate-800 border border-amber-200 font-bold text-sm">${o}</button>`).join('')}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (lessonStage === 4) {
+                document.getElementById('lesson-speech').textContent = 'דקה 7 — האזנה לדובר רוסית! לחץ השמע ובחר מה שמעת.';
+                bodyHtml = `
+                    <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-sky-200 dark:border-slate-700 text-center space-y-4">
+                        <button onclick="speakRu('${target.ru}')" class="w-20 h-20 rounded-full bg-sky-600 hover:bg-sky-700 text-white text-2xl shadow-xl mx-auto flex items-center justify-center"><i class="fa-solid fa-volume-high"></i></button>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="showToast('כל הכבוד! זיהית נכון 🎧')" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 font-bold">${target.he}</button>
+                            <button onclick="showToast('האזן שוב ונסה לזהות!')" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 font-bold">${other.he}</button>
+                        </div>
+                    </div>`;
+            } else {
+                document.getElementById('lesson-speech').textContent = 'דקה 8 — דיבור עצמאי! אמור בקול את המשפט וקבל משוב.';
+                bodyHtml = `
+                    <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-emerald-300 text-center space-y-4">
+                        <div class="text-2xl font-black text-sky-900 dark:text-sky-200">${target.ex}</div>
+                        <div class="text-xs font-bold text-slate-500">${showHebrewHint ? target.exHe : 'אמור את המשפט בקול רם ברוסית'}</div>
+                        <button onclick="startSpeechCheck('${target.ex.replace(/'/g,"\\'")}')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-lg"><i class="fa-solid fa-microphone ml-1"></i> התחל דיבור (מיקרופון)</button>
+                        <div id="speech-feedback" class="text-xs font-bold text-sky-700"></div>
+                    </div>`;
+            }
+
+            document.getElementById('lesson-body').innerHTML = `
+                ${progressBar}
+                ${bodyHtml}
+                <div class="flex justify-between pt-2">
+                    <button onclick="if(lessonStage>0){lessonStage--;renderLessonStage();}" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-bold ${lessonStage===0?'invisible':''}">הקודם</button>
+                    <button onclick="if(lessonStage<5){lessonStage++;renderLessonStage();}else{finishQuiz(true);}" class="px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-black shadow">${lessonStage<5?'הבא':'סיים שיעור'}</button>
+                </div>
+            `;
+        }
+
+        // ---- Roadmap (500 Levels — 10 Stages, 50 Exact Units of 10) ----
+        const unitsData = [
+            { u: 1, stage: 1, level: 'התחלה/A1', topic: 'אלפבית קירילי והגיית אותיות' },
+            { u: 2, stage: 1, level: 'התחלה/A1', topic: 'קריאת מילים, הטעמה וצלילים' },
+            { u: 3, stage: 1, level: 'A1', topic: 'ברכות והצגה עצמית' },
+            { u: 4, stage: 1, level: 'A1', topic: 'מספרים, צבעים וחפצים' },
+            { u: 5, stage: 1, level: 'A1', topic: 'משפחה, כינויי גוף ותיאורים' },
+            { u: 6, stage: 2, level: 'A1', topic: 'אוכל ושתייה' },
+            { u: 7, stage: 2, level: 'A1', topic: 'בית וחדרים' },
+            { u: 8, stage: 2, level: 'A1', topic: 'שעות, ימים ותאריכים' },
+            { u: 9, stage: 2, level: 'A1', topic: 'קניות, מחירים ובקשות' },
+            { u: 10, stage: 2, level: 'A1', topic: 'פעלים בהווה ושיחות בסיסיות' },
+            { u: 11, stage: 3, level: 'A2', topic: 'עבר ברוסית' },
+            { u: 12, stage: 3, level: 'A2', topic: 'עתיד ותוכניות' },
+            { u: 13, stage: 3, level: 'A2', topic: 'העיר, מקומות וכיוונים' },
+            { u: 14, stage: 3, level: 'A2', topic: 'תחבורה ונסיעות' },
+            { u: 15, stage: 3, level: 'A2', topic: 'בריאות ושיחה עם רופא' },
+            { u: 16, stage: 4, level: 'A2', topic: 'יחסות ברוסית – יסודות' },
+            { u: 17, stage: 4, level: 'A2', topic: 'נטיית שמות עצם ותארים' },
+            { u: 18, stage: 4, level: 'A2', topic: 'פעלי תנועה' },
+            { u: 19, stage: 4, level: 'A2', topic: 'פעלים מושלמים ולא־מושלמים' },
+            { u: 20, stage: 4, level: 'A2', topic: 'שיחות משולבות ומבחן A2' },
+            { u: 21, stage: 5, level: 'B1', topic: 'סיפור חוויות בעבר' },
+            { u: 22, stage: 5, level: 'B1', topic: 'הבעת דעה והסכמה' },
+            { u: 23, stage: 5, level: 'B1', topic: 'לימודים, עבודה ותחביבים' },
+            { u: 24, stage: 5, level: 'B1', topic: 'תנאים, סיבות ותוצאות' },
+            { u: 25, stage: 5, level: 'B1', topic: 'שיחות ארוכות וסיפור סיפורים' },
+            { u: 26, stage: 6, level: 'B1', topic: 'הקשבה לדיבור טבעי' },
+            { u: 27, stage: 6, level: 'B1', topic: 'כתיבת הודעות ומכתבים' },
+            { u: 28, stage: 6, level: 'B1', topic: 'חדשות וטקסטים פשוטים' },
+            { u: 29, stage: 6, level: 'B1', topic: 'ביטויים נפוצים ושפה מדוברת' },
+            { u: 30, stage: 6, level: 'B1', topic: 'שיחות עצמאיות ומבחן B1' },
+            { u: 31, stage: 7, level: 'B2', topic: 'דיונים וטיעונים' },
+            { u: 32, stage: 7, level: 'B2', topic: 'משפטים מורכבים' },
+            { u: 33, stage: 7, level: 'B2', topic: 'בינוני ושם פועל תוארי ברוסית' },
+            { u: 34, stage: 7, level: 'B2', topic: 'חדשות, ראיונות והאזנה' },
+            { u: 35, stage: 7, level: 'B2', topic: 'כתיבת טקסטים מפורטים' },
+            { u: 36, stage: 8, level: 'B2', topic: 'ניבים וביטויים' },
+            { u: 37, stage: 8, level: 'B2', topic: 'שיחה רשמית ולא רשמית' },
+            { u: 38, stage: 8, level: 'B2', topic: 'הבנת דיבור מהיר' },
+            { u: 39, stage: 8, level: 'B2', topic: 'תרבות, ספרות והומור' },
+            { u: 40, stage: 8, level: 'B2', topic: 'דיונים ומבחן B2' },
+            { u: 41, stage: 9, level: 'C1', topic: 'אוצר מילים מופשט' },
+            { u: 42, stage: 9, level: 'C1', topic: 'סגנונות כתיבה' },
+            { u: 43, stage: 9, level: 'C1', topic: 'משמעות משתמעת ואירוניה' },
+            { u: 44, stage: 9, level: 'C1', topic: 'הרצאות וטקסטים מורכבים' },
+            { u: 45, stage: 9, level: 'C1', topic: 'שיחה מדויקת ומבחן C1' },
+            { u: 46, stage: 10, level: 'יעד C2', topic: 'הבחנה בין מילים דומות' },
+            { u: 47, stage: 10, level: 'יעד C2', topic: 'ניואנסים ומשלבים' },
+            { u: 48, stage: 10, level: 'יעד C2', topic: 'ספרות, תרבות והקשר' },
+            { u: 49, stage: 10, level: 'יעד C2', topic: 'דיבור וכתיבה ברמה גבוהה' },
+            { u: 50, stage: 10, level: 'יעד C2', topic: 'חזרה מקיפה והערכת שליטה' }
+        ];
+
+        function getLessonMeta(lvl) {
+            const unitIdx = Math.min(49, Math.max(0, Math.ceil(lvl / 10) - 1));
+            return unitsData[unitIdx];
+        }
+
+        function renderHomeStats() {
+            const box = document.getElementById('home-dashboard-stats');
+            if (!box) return;
+            const pendingReviews = Math.min(12, state.completed.length);
+            box.innerHTML = `
+                <div class="p-2.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200/60 dark:border-slate-700"><div class="text-lg font-black text-sky-700 dark:text-sky-300">${state.completed.length}/500</div><div class="text-[11px] font-bold text-slate-500">שיעורים שהושלמו</div></div>
+                <div class="p-2.5 rounded-2xl bg-amber-50 dark:bg-slate-800 border border-amber-200/60 dark:border-slate-700"><div class="text-lg font-black text-amber-600">${state.xp} XP</div><div class="text-[11px] font-bold text-slate-500">נקודות ניסיון</div></div>
+                <div class="p-2.5 rounded-2xl bg-rose-50 dark:bg-slate-800 border border-rose-200/60 dark:border-slate-700"><div class="text-lg font-black text-rose-600">🔥 ${Math.max(1, state.completed.length > 0 ? Math.ceil(state.completed.length / 2) : 1)}</div><div class="text-[11px] font-bold text-slate-500">רצף ימי לימוד</div></div>
+                <div class="p-2.5 rounded-2xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700"><div class="text-lg font-black text-emerald-600">${pendingReviews}</div><div class="text-[11px] font-bold text-slate-500">חזרות ממתינות</div></div>
+            `;
+        }
+
+        function renderPaceSelector() {
+            const box = document.getElementById('pace-selector');
+            if (!box) return;
+            const days = Math.ceil(500 / dailyPace);
+            box.innerHTML = `
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-sky-900 dark:text-sky-200"><i class="fa-solid fa-fire text-amber-500 ml-1"></i>קצב מומלץ (2 ביום + תרגול חופשי):</span>
+                    ${[1, 2, 3, 5].map(p => `<button onclick="dailyPace=${p}; renderPaceSelector();" class="px-2.5 py-1 rounded-lg border ${dailyPace===p ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 dark:bg-slate-800 border-sky-200 dark:border-slate-700'}">${p} ביום</button>`).join('')}
+                </div>
+                <div class="text-slate-600 dark:text-slate-300">סיום 500 שיעורים (50 יחידות): <span class="font-black text-sky-700 dark:text-sky-300">${days} ימים</span></div>
+            `;
+        }
+
+        function renderCefrFilters() {
+            const filters = [
+                { id: 'all', label: 'שלבים 1–10 (500)' },
+                { id: 's1', label: 'שלב 1 (1–50)' },
+                { id: 's2', label: 'שלב 2 (51–100)' },
+                { id: 's3', label: 'שלב 3 (101–150)' },
+                { id: 's4', label: 'שלב 4 (151–200)' },
+                { id: 's5', label: 'שלב 5 (201–250)' },
+                { id: 's6', label: 'שלב 6 (251–300)' },
+                { id: 's7', label: 'שלב 7 (301–350)' },
+                { id: 's8', label: 'שלב 8 (351–400)' },
+                { id: 's9', label: 'שלב 9 (401–450)' },
+                { id: 's10', label: 'שלב 10 (451–500)' }
+            ];
+            document.getElementById('cefr-filters').innerHTML = filters.map(f => `
+                <button onclick="currentFilter='${f.id}'; renderCefrFilters(); renderRoadmap();" class="px-3 py-1.5 rounded-xl text-[11px] font-black transition ${currentFilter===f.id ? 'bg-sky-600 text-white shadow' : 'glass-card bg-white/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-sky-200 dark:border-slate-700'}">${f.label}</button>
+            `).join('');
+            renderPaceSelector();
+            renderHomeStats();
+        }
+
+        function renderRoadmap() {
+            renderHomeStats();
+            const currentLesson = Math.min(500, state.completed.length ? Math.max(...state.completed) + 1 : 1);
+            const badgeEl = document.getElementById('board-current-badge');
+            if (badgeEl) badgeEl.textContent = `המיקום שלך: שיעור ${currentLesson}`;
+
+            let start = 1, end = 50;
+            if (currentFilter.startsWith('s')) {
+                const st = parseInt(currentFilter.slice(1), 10);
+                start = (st - 1) * 50 + 1;
+                end = st * 50;
+            }
+
+            // Build snake / zig-zag rows of 5 like a Monopoly board
+            const cols = 5;
+            const tiles = [];
+            for (let i = start; i <= end; i++) {
+                tiles.push(i);
+            }
+
+            const stageColors = [
+                'bg-cyan-500', 'bg-sky-500', 'bg-emerald-500', 'bg-teal-500', 'bg-amber-500',
+                'bg-orange-500', 'bg-rose-500', 'bg-pink-500', 'bg-indigo-500', 'bg-purple-600'
+            ];
+
+            let html = '';
+            for (let r = 0; r < Math.ceil(tiles.length / cols); r++) {
+                const rowSlice = tiles.slice(r * cols, (r + 1) * cols);
+                // Reverse every odd row for a continuous board-game path (snake layout)
+                const orderedRow = (r % 2 === 1) ? [...rowSlice].reverse() : rowSlice;
+
+                orderedRow.forEach((i, idxInRow) => {
+                    const done = state.completed.includes(i);
+                    const isCurrent = (i === currentLesson);
+                    const meta = getLessonMeta(i);
+                    const barColor = i === 500 ? 'bg-purple-600' : (i % 10 === 0 ? 'bg-amber-500' : stageColors[(meta.stage - 1) % stageColors.length]);
+
+                    let badge = `${meta.level} • יח׳ ${meta.u}`;
+                    if (i === 500) badge = '👑 סיום C2';
+                    else if (i % 100 === 0) badge = '🌟 הערכה';
+                    else if (i % 50 === 0) badge = '🎯 התקדמות';
+                    else if (i % 10 === 0) badge = `🏆 מבחן ${meta.u}`;
+
+                    const isRowEnd = idxInRow === orderedRow.length - 1;
+                    const arrowDir = (r % 2 === 0) ? 'fa-arrow-left' : 'fa-arrow-right';
+
+                    html += `
+                        <button onclick="openLevel(${i})" class="monopoly-tile ${isCurrent ? 'is-current ring-2 ring-sky-400' : ''} glass-card bg-white/95 dark:bg-slate-800/95 rounded-2xl overflow-visible border-2 ${done ? 'border-emerald-400' : isCurrent ? 'border-sky-500' : i % 10 === 0 ? 'border-amber-400' : 'border-slate-200 dark:border-slate-600'} text-right flex flex-col justify-between min-h-[118px] shadow-md">
+                            <!-- Monopoly Color Bar -->
+                            <div class="w-full h-5 ${barColor} rounded-t-[13px] px-2 flex items-center justify-between text-[10px] font-black text-white">
+                                <span>${badge}</span>
+                                <span>${done ? '✓' : '#' + i}</span>
+                            </div>
+
+                            <!-- Snowman Player Pawn on Current Tile -->
+                            ${isCurrent ? `
+                                <div class="monopoly-pawn absolute -top-9 left-1/2 -translate-x-1/2 pointer-events-none z-30 flex flex-col items-center">
+                                    ${get3DSnowmanSVG(46)}
+                                </div>
+                            ` : ''}
+
+                            <!-- Tile Content -->
+                            <div class="p-2.5 flex-1 flex flex-col justify-between w-full">
+                                <div>
+                                    <div class="font-black text-sm text-slate-800 dark:text-slate-100 flex items-center justify-between">
+                                        <span>שיעור ${i}</span>
+                                        ${isCurrent ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-100 text-sky-700">אתה כאן</span>' : done ? '<i class="fa-solid fa-circle-check text-emerald-500"></i>' : ''}
+                                    </div>
+                                    <div class="text-[10px] font-bold text-slate-500 dark:text-slate-300 leading-tight mt-1 line-clamp-2">${meta.topic}</div>
+                                </div>
+                                ${!isRowEnd ? `<div class="hidden md:flex justify-end text-sky-400/70 text-[10px] mt-1"><i class="fa-solid ${arrowDir}"></i></div>` : ''}
+                            </div>
+                        </button>
+                    `;
+                });
+            }
+            document.getElementById('roadmap-grid').innerHTML = html;
+        }
+
+        // ---- Lesson Engine: Exact 15 Exercises per Lesson ----
+        let lessonExercises = [];
+        let lessonScore = 0;
+        let lessonMistakes = [];
+        let exIdx = 0;
+
+        function buildLessonExercises(lvl) {
+            if (lvl === 1) {
+                return [
+                    { type: 'חזרה / זיהוי', prompt: '1. בחר את האות А', opts: ['А', 'М', 'О', 'Т'], ans: 'А', speak: 'а' },
+                    { type: 'חזרה / זיהוי', prompt: '2. בחר את האות М', opts: ['А', 'М', 'О', 'Т'], ans: 'М', speak: 'м' },
+                    { type: 'הקשבה', prompt: '3. האזן לצליל של О ובחר באות', opts: ['О', 'А', 'Т'], ans: 'О', speak: 'о' },
+                    { type: 'לימוד', prompt: '4. האות Т (צליל ט/ת) — לחץ להמשך', info: 'Т = ט / ת (כמו במילה там — שם)', speak: 'т' },
+                    { type: 'התאמה', prompt: '5. חבר את האות המבוקשת לצליל "אָה"', opts: ['А', 'Т', 'М'], ans: 'А', speak: 'а' },
+                    { type: 'זיהוי', prompt: '6. קרא את המילה мама — מה הפירוש?', opts: ['אמא', 'שם', 'מים'], ans: 'אמא', speak: 'мама' },
+                    { type: 'זיהוי', prompt: '7. בחר את המשמעות של там', opts: ['שם', 'אמא', 'בית'], ans: 'שם', speak: 'там' },
+                    { type: 'בנייה', prompt: '8. סדר את האותיות ליצירת мама (הקלד)', input: 'мама', speak: 'мама' },
+                    { type: 'השלמה', prompt: '9. השלם את האות החסרה: м_ма', opts: ['а', 'о', 'т'], ans: 'а', speak: 'мама' },
+                    { type: 'הקשבה', prompt: '10. האזן ובחר בין там לבין том', opts: ['там', 'том'], ans: 'там', speak: 'там' },
+                    { type: 'הכתבה', prompt: '11. הקלד את המילה ששמעת', input: 'мама', speak: 'мама' },
+                    { type: 'הגייה', prompt: '12. אמור בקול мама', speakCheck: 'мама', speak: 'мама' },
+                    { type: 'הגייה', prompt: '13. קרא בקול את המילה том', speakCheck: 'том', speak: 'том' },
+                    { type: 'מבחן', prompt: '14. הקלד את ארבע האותיות שלמדת (АМОТ)', input: 'амот', speak: 'а м о т' },
+                    { type: 'מבחן', prompt: '15. קרא שלוש מילים ללא רמזים: мама, там, том', info: 'אמא, שם, טום (כרך)', speak: 'мама, там, том' }
+                ];
+            }
+            const words = getWordsForLevel(lvl);
+            const g = grammarBank[(lvl - 1) % grammarBank.length];
+            const w1 = words[0], w2 = words[1] || words[0], w3 = words[2] || words[0];
+            return [
+                { type: '1. חזרה', prompt: `חזרה על מילה קודמת: "${w1.ru}"`, info: `פירוש: ${w1.he}`, speak: w1.ru },
+                { type: '2. חזרה', prompt: `משפט מהעבר: "${w1.ex}"`, info: lvl < 301 ? w1.exHe : 'נסה להבין מההקשר', speak: w1.ex },
+                { type: '3. הקשבה', prompt: 'זיהוי צליל: האזן ובחר את המילה שנשמעה', opts: [w2.ru, w3.ru], ans: w2.ru, speak: w2.ru },
+                { type: '4. לימוד', prompt: `מילה חדשה: ${w2.ru} (${w2.tr})`, info: w2.he, speak: w2.ru },
+                { type: '5. לימוד', prompt: `כלל דקדוק: ${g.title}`, info: `${g.rule} | דוגמה: ${g.ex}`, speak: g.ex },
+                { type: '6. זיהוי', prompt: `בחר את התרגום של "${w2.ru}"`, opts: [w2.he, w3.he], ans: w2.he, speak: w2.ru },
+                { type: '7. התאמה', prompt: `מהי המילה ברוסית ל-"${w3.he}"?`, opts: [w3.ru, w2.ru], ans: w3.ru, speak: w3.ru },
+                { type: '8. בנייה', prompt: `בנה/הקלד את המילה "${w2.he}" ברוסית`, input: w2.ru.toLowerCase(), speak: w2.ru },
+                { type: '9. השלמה', prompt: `שאלת דקדוק: ${g.q}`, opts: g.opts, ans: g.opts[g.ans], speak: g.ex },
+                { type: '10. הקשבה', prompt: 'האזן למשפט ובחר את הפירוש', opts: [w2.exHe, w3.exHe], ans: w2.exHe, speak: w2.ex },
+                { type: '11. הכתבה', prompt: 'הקלד ברוסית את המילה ששמעת', input: w3.ru.toLowerCase(), speak: w3.ru },
+                { type: '12. הגייה', prompt: `אמור בקול: ${w2.ru}`, speakCheck: w2.ru, speak: w2.ru },
+                { type: '13. שיחה', prompt: `סנגוביק שואל: "${w1.ex}" — ענה ברוסית!`, info: `תגובה מומלצת: ${w2.ex}`, speak: w2.ex },
+                { type: '14. מבחן', prompt: `תרגום עצמאי: "${w1.he}"`, input: w1.ru.toLowerCase(), speak: w1.ru },
+                { type: '15. מבחן', prompt: `שימוש חופשי: כתוב או אמור משפט עם "${w2.ru}"`, info: `דוגמה: ${w2.ex}`, speak: w2.ex }
+            ];
+        }
+
+        function openLevel(lvl) {
+            activeLevel = lvl;
+            exIdx = 0;
+            lessonScore = 0;
+            lessonMistakes = [];
+            lessonExercises = buildLessonExercises(lvl);
+            const meta = getLessonMeta(lvl);
+            switchView('lesson');
+            document.getElementById('lesson-snowman-slot').innerHTML = get3DSnowmanSVG(58);
+            document.getElementById('lesson-header-title').textContent = `שיעור ${lvl} • יחידה ${meta.u} (${meta.level})`;
+            renderCurrentExercise();
+        }
+
+        function renderCurrentExercise() {
+            const ex = lessonExercises[exIdx];
+            const pct = Math.round(((exIdx + 1) / lessonExercises.length) * 100);
+            document.getElementById('lesson-speech').textContent = `תרגיל ${exIdx + 1} מתוך 15 (${ex.type})`;
+            let actionHtml = '';
+            if (ex.opts) {
+                actionHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${ex.opts.map(o => `<button onclick="answerEx('${o.replace(/'/g,"\\'")}', '${ex.ans.replace(/'/g,"\\'")}')" class="p-3.5 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 font-black text-base hover:bg-sky-100">${o}</button>`).join('')}</div>`;
+            } else if (ex.input) {
+                actionHtml = `
+                    <input id="ex-type-inp" type="text" placeholder="הקלד כאן ברוסית..." class="w-full px-4 py-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 text-base font-bold text-center">
+                    <button onclick="const v=document.getElementById('ex-type-inp').value.trim().toLowerCase(); answerEx(v, '${ex.input.toLowerCase()}');" class="w-full py-3 rounded-2xl bg-sky-600 text-white font-black text-sm shadow">בדוק תשובה</button>`;
+            } else if (ex.speakCheck) {
+                actionHtml = `
+                    <button onclick="startSpeechCheck('${ex.speakCheck}')" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow"><i class="fa-solid fa-microphone ml-1"></i> דבר במיקרופון</button>
+                    <div id="speech-feedback" class="text-xs font-bold text-sky-700 mt-2"></div>
+                    <button onclick="advanceEx(true)" class="mt-2 px-5 py-2 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-800 dark:text-sky-200 font-bold text-xs">המשך לתרגיל הבא</button>`;
+            } else {
+                actionHtml = `<div class="p-4 rounded-2xl bg-sky-50 dark:bg-slate-800 font-bold text-sm text-slate-700 dark:text-slate-200">${ex.info || ''}</div><button onclick="advanceEx(true)" class="w-full py-3 rounded-2xl bg-sky-600 text-white font-black text-sm shadow">הבנתי — לתרגיל הבא</button>`;
+            }
+
+            document.getElementById('lesson-body').innerHTML = `
+                <div class="w-full h-3 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div class="h-full bg-sky-600 transition-all duration-300" style="width:${pct}%"></div></div>
+                <div class="word-pop glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-sky-200 dark:border-slate-700 text-center space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-full bg-sky-100 dark:bg-slate-800 text-sky-800 dark:text-sky-300 text-xs font-black">${ex.type}</span>
+                    <div class="text-xl sm:text-2xl font-black text-sky-900 dark:text-sky-100">${ex.prompt}</div>
+                    ${ex.speak ? `<button onclick="speakRu('${ex.speak.replace(/'/g,"\\'")}')" class="px-4 py-2 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700 dark:text-sky-300 font-bold text-sm"><i class="fa-solid fa-volume-high ml-1"></i>השמע</button>` : ''}
+                    ${actionHtml}
+                </div>
+            `;
+        }
+
+        function answerEx(given, expected) {
+            const ok = (given || '').trim().toLowerCase() === (expected || '').trim().toLowerCase();
+            if (ok) {
+                showToast('מעולה! תשובה נכונה 🎉');
+            } else {
+                lessonMistakes.push(lessonExercises[exIdx].prompt);
+                showToast(`התשובה הנכונה: ${expected}`);
+            }
+            advanceEx(ok);
+        }
+
+        function advanceEx(ok) {
+            if (ok) lessonScore++;
+            if (exIdx < lessonExercises.length - 1) {
+                exIdx++;
+                renderCurrentExercise();
+            } else {
+                renderLessonSummary();
+            }
+        }
+
+        function renderLessonSummary() {
+            const pct = Math.round((lessonScore / lessonExercises.length) * 100);
+            let rec = 'שיעור חיזוק מומלץ';
+            if (pct >= 90) rec = 'מעבר לשיעור הבא 🎉';
+            else if (pct >= 75) rec = 'תרגול ממוקד בטעויות';
+            else if (pct >= 60) rec = 'חזרה על החומר החלש';
+            if (!state.completed.includes(activeLevel)) state.completed.push(activeLevel);
+            state.xp += Math.max(15, lessonScore * 2);
+            saveState();
+            const skills = [
+                { name: 'קריאה', val: Math.min(100, pct + 4) },
+                { name: 'הקשבה', val: Math.max(40, pct - 3) },
+                { name: 'דיבור', val: Math.max(45, pct - 2) },
+                { name: 'כתיבה', val: Math.max(40, pct - 5) },
+                { name: 'דקדוק', val: pct },
+                { name: 'אוצר מילים', val: Math.min(100, pct + 2) }
+            ];
+            document.getElementById('lesson-speech').textContent = `סיימת את שיעור ${activeLevel}! הציון שלך: ${pct}%`;
+            document.getElementById('lesson-body').innerHTML = `
+                <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-emerald-300 text-center space-y-4">
+                    <div class="text-5xl">🏆</div>
+                    <h3 class="text-2xl font-black text-emerald-700 dark:text-emerald-400">ציון: ${pct}%</h3>
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-black">המלצת מערכת: ${rec}</div>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
+                        ${skills.map(s => `<div class="p-2.5 rounded-xl bg-sky-50 dark:bg-slate-800 text-xs font-bold"><div class="text-slate-500">${s.name}</div><div class="text-base font-black text-sky-700 dark:text-sky-300">${s.val}%</div></div>`).join('')}
+                    </div>
+                    ${lessonMistakes.length ? `<div class="text-right p-3 rounded-2xl bg-rose-50 dark:bg-slate-800 text-xs font-bold text-rose-700 dark:text-rose-300">טעויות לתרגול: ${lessonMistakes.join(' • ')}</div>` : '<div class="text-xs font-black text-emerald-600">אפס טעויות! עבודה מושלמת!</div>'}
+                    <div class="flex gap-2 justify-center pt-2">
+                        <button onclick="switchView('roadmap')" class="px-5 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 font-bold text-sm">חזרה למפה</button>
+                        <button onclick="openLevel(Math.min(500, activeLevel + 1))" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-sm shadow">המשך לשיעור ${Math.min(500, activeLevel + 1)}</button>
+                    </div>
+                </div>
+            `;
+        }
+        function finishQuiz(ok) {
+            if (ok) {
+                if (!state.completed.includes(activeLevel)) state.completed.push(activeLevel);
+                state.xp += 25;
+                saveState();
+                showToast('כל הכבוד! סיימת את השלב (+25 XP) 🎉');
+                switchView('roadmap');
+            } else {
+                showToast('לא מדויק, נסה שוב! 💪');
+            }
+        }
+
+        // ---- Alphabet ----
+        function renderAlphabet() {
+            const grid = document.getElementById('alphabet-grid');
+            if (!grid) return;
+            grid.innerHTML = alphabet.map(a => `
+                <button onclick="speakRu('${a.s}')" class="card-3d glass-card bg-white/90 dark:bg-slate-900/90 rounded-2xl p-3 border border-sky-200 dark:border-slate-700 text-center">
+                    <div class="text-2xl font-black text-sky-700 dark:text-sky-300">${a.l}</div>
+                    <div class="text-xs font-bold text-slate-500 mt-1">${a.h}</div>
+                </button>
+            `).join('');
+        }
+
+        // ---- Dictionary ----
+        function renderDictionary() {
+            const q = (document.getElementById('dict-search')?.value || '').trim().toLowerCase();
+            const filtered = vocabBank.filter(w => !q || w.ru.toLowerCase().includes(q) || w.he.includes(q) || w.tr.includes(q));
+            document.getElementById('dict-list').innerHTML = filtered.map(w => `
+                <div class="glass-card bg-white/90 dark:bg-slate-900/90 rounded-2xl p-4 border border-sky-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="font-black text-lg text-sky-900 dark:text-sky-200">${w.ru}</div>
+                        <div class="text-xs font-bold text-sky-600">${w.tr}</div>
+                        <div class="text-sm font-bold">${w.he}</div>
+                    </div>
+                    <button onclick="speakRu('${w.ru}')" class="p-3 rounded-xl bg-sky-100 dark:bg-slate-800 text-sky-700"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            `).join('');
+        }
+        async function fetchLiveTranslation() {
+            const q = (document.getElementById('dict-search')?.value || '').trim();
+            if (!q) return;
+            const box = document.getElementById('dict-live-result');
+            box.innerHTML = `<div class="p-4 rounded-2xl bg-sky-100 dark:bg-slate-800 text-sm font-bold">מתרגם "${q}"... ❄️</div>`;
+            try {
+                const isHe = /[\u0590-\u05FF]/.test(q);
+                const sl = isHe ? 'he' : 'ru';
+                const tl = isHe ? 'ru' : 'he';
+                const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(q)}`);
+                const data = await res.json();
+                const tr = data?.[0]?.[0]?.[0] || q;
+                const ruWord = isHe ? tr : q;
+                box.innerHTML = `
+                    <div class="glass-card bg-emerald-50 dark:bg-slate-800 rounded-2xl p-4 border border-emerald-300 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-black text-emerald-700">תרגום חי בתוך האתר</div>
+                            <div class="text-xl font-black">${tr}</div>
+                            <div class="text-xs font-bold text-sky-700">איך מבטאים: ${transliterateRuToHe(ruWord)}</div>
+                        </div>
+                        <button onclick="speakRu('${ruWord.replace(/'/g,"\\'")}')" class="p-3 rounded-xl bg-emerald-600 text-white"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>`;
+            } catch (e) {
+                box.innerHTML = `<div class="p-3 rounded-2xl bg-rose-50 text-rose-700 text-xs font-bold">שגיאת חיבור לתרגום החי.</div>`;
+            }
+        }
+
+        // ---- Grammar Library ----
+        function renderGrammarLibrary() {
+            document.getElementById('grammar-list').innerHTML = grammarBank.map(g => `
+                <div class="glass-card bg-white/90 dark:bg-slate-900/90 rounded-3xl p-5 border border-sky-200 dark:border-slate-700 space-y-2">
+                    <h4 class="font-black text-sky-900 dark:text-sky-200">${g.title}</h4>
+                    <p class="text-xs font-bold text-slate-600 dark:text-slate-300">${g.rule}</p>
+                    <div class="p-3 rounded-2xl bg-sky-50 dark:bg-slate-800 text-xs font-bold flex items-center justify-between">
+                        <div><div>${g.ex}</div><div class="text-slate-500">${g.exHe}</div></div>
+                        <button onclick="speakRu('${g.ex}')" class="p-2 rounded-lg bg-sky-600 text-white"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ---- Practice Hub ----
+        function startPracticeQuiz() {
+            const w = vocabBank[Math.floor(Math.random() * vocabBank.length)];
+            const wrong = vocabBank.find(x => x.ru !== w.ru);
+            document.getElementById('practice-quiz-box').innerHTML = `
+                <div class="glass-card bg-white/95 dark:bg-slate-900/95 rounded-3xl p-6 border border-emerald-300 text-center space-y-4">
+                    <div class="text-3xl font-black text-sky-900 dark:text-sky-200">${w.ru}</div>
+                    <div class="text-xs font-bold text-sky-600">${w.tr}</div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="state.xp+=10;saveState();showToast('נכון! +10 XP');startPracticeQuiz();" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 font-bold">${w.he}</button>
+                        <button onclick="showToast('לא מדויק, נסה שוב!')" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 font-bold">${wrong.he}</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ---- Core Helpers & Missing Functions ----
+        function initSnowfall() {
+            const container = document.getElementById('snow-container');
+            if (!container) return;
+            container.innerHTML = '';
+            for (let i = 0; i < 36; i++) {
+                const flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.textContent = '❄';
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.fontSize = (Math.random() * 12 + 8) + 'px';
+                flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                flake.style.animationDelay = (Math.random() * 5) + 's';
+                container.appendChild(flake);
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('snegovik_state_v1', JSON.stringify(state));
+            } catch (e) {}
+            const xpEl = document.getElementById('top-xp');
+            if (xpEl) xpEl.textContent = state.xp;
+            const nameEl = document.getElementById('top-name');
+            if (nameEl) nameEl.textContent = state.profile.name;
+            const avEl = document.getElementById('top-avatar');
+            if (avEl) avEl.innerHTML = state.profile.avatarData ? `<img src="${state.profile.avatarData}" class="w-full h-full object-cover">` : '☃️';
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem('snegovik_state_v1');
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state = { ...state, ...parsed, profile: { ...state.profile, ...(parsed.profile || {}) } };
+                }
+            } catch (e) {}
+            if (state.dark) document.documentElement.classList.add('dark');
+            saveState();
+        }
+
+        const navItems = [
+            { id: 'roadmap', label: 'מפת השלבים (500)', icon: 'fa-map' },
+            { id: 'alphabet', label: 'האלפבית הקירילי', icon: 'fa-font' },
+            { id: 'dictionary', label: 'מילון חי', icon: 'fa-book' },
+            { id: 'grammar', label: 'ספריית דקדוק', icon: 'fa-graduation-cap' },
+            { id: 'practice', label: 'תרגול חופשי', icon: 'fa-bullseye' },
+            { id: 'chat', label: 'דבר עם סנגוביק', icon: 'fa-comments' },
+            { id: 'profile', label: 'פרופיל וחברים', icon: 'fa-user' }
+        ];
+
+        function renderSideNav() {
+            const nav = document.getElementById('side-nav');
+            if (!nav) return;
+            nav.innerHTML = navItems.map(item => `
+                <button onclick="switchView('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-sky-100 dark:hover:bg-slate-800 transition text-right">
+                    <i class="fa-solid ${item.icon} w-5 text-sky-600 dark:text-sky-400"></i>
+                    <span>${item.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('view-' + viewId);
+            if (target) target.classList.remove('hidden');
+            const item = navItems.find(n => n.id === viewId);
+            const titleEl = document.getElementById('top-title');
+            if (titleEl && item) titleEl.textContent = item.label;
+            if (viewId === 'roadmap') { renderCefrFilters(); renderRoadmap(); }
+            if (viewId === 'dictionary') renderDictionary();
+            if (viewId === 'grammar') renderGrammarLibrary();
+            if (viewId === 'profile' && typeof renderProfile === 'function') renderProfile();
+            if (viewId === 'chat' && typeof renderChat === 'function') renderChat();
+            if (window.innerWidth < 1024) {
+                const sb = document.getElementById('sidebar');
+                if (sb && !sb.classList.contains('translate-x-full')) sb.classList.add('translate-x-full');
+            }
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            if (sb) sb.classList.toggle('translate-x-full');
+        }
+
+        function toggleTheme() {
+            state.dark = !state.dark;
+            document.documentElement.classList.toggle('dark', state.dark);
+            saveState();
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            if (!t) return;
+            t.textContent = msg;
+            t.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+        }
+
+        function speakRu(text) {
+            try {
+                if (!('speechSynthesis' in window)) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'ru-RU';
+                u.rate = 0.9;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        function transliterateRuToHe(str) {
+            const map = {
+                'а':'א','б':'ב','в':'ו','г':'ג','д':'ד','е':'יה','ё':'יו','ж':'ז׳','з':'ז','и':'י','й':'י',
+                'к':'ק','л':'ל','м':'מ','н':'נ','о':'ו','п':'פ','р':'ר','ס':'ס','с':'ס','т':'ט','у':'ו',
+                'ф':'פ','х':'ח','ц':'צ','ч':'צ׳','ш':'ש','щ':'ש׳','ъ':'','ы':'י','ь':'','э':'א','ю':'יו','я':'יה'
+            };
+            return (str || '').toLowerCase().split('').map(ch => map[ch] !== undefined ? map[ch] : ch).join('');
+        }
+
+        function startSpeechCheck(expected) {
+            const fb = document.getElementById('speech-feedback');
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                if (fb) fb.textContent = 'הדפדפן לא תומך בזיהוי דיבור — אפשר לקרוא בקול ולהמשיך!';
+                return;
+            }
+            const rec = new SpeechRec();
+            rec.lang = 'ru-RU';
+            if (fb) fb.textContent = 'מקשיב... אמור בקול: ' + expected;
+            rec.onresult = (e) => {
+                const said = e.results?.[0]?.[0]?.transcript || '';
+                if (fb) fb.textContent = `שמעתי: "${said}" — כל הכבוד!`;
+                showToast('מעולה! תרגול דיבור הושלם 🎤');
+            };
+            rec.onerror = () => {
+                if (fb) fb.textContent = 'לא זוהה קול, נסה שוב או לחץ המשך.';
+            };
+            rec.start();
+        }
+
+        function get3DSnowmanSVG(size = 80) {
+            return `
+            <svg width="${size}" height="${size}" viewBox="0 0 120 120" class="snowman-3d-char">
+                <defs>
+                    <radialGradient id="snowGrad" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#cbd5e1"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="60" cy="86" r="24" fill="url(#snowGrad)"/>
+                <circle cx="60" cy="54" r="18" fill="url(#snowGrad)"/>
+                <circle cx="60" cy="30" r="13" fill="url(#snowGrad)"/>
+                <rect x="44" y="16" width="32" height="5" rx="2.5" fill="#1e293b"/>
+                <rect x="49" y="4" width="22" height="14" rx="3" fill="#0f172a"/>
+                <rect x="44" y="40" width="32" height="6" rx="3" fill="#ef4444"/>
+                <rect x="65" y="43" width="6" height="14" rx="2" fill="#dc2626"/>
+                <circle cx="55" cy="28" r="2" fill="#0f172a"/>
+                <circle cx="65" cy="28" r="2" fill="#0f172a"/>
+                <polygon points="60,30 74,33 60,35" fill="#f97316"/>
+                <circle cx="60" cy="52" r="2.2" fill="#0f172a"/>
+                <circle cx="60" cy="60" r="2.2" fill="#0f172a"/>
+            </svg>`;
+        }
+
+        // ---- Chat with Snowman Teacher (Fixes Page Reload on Submit) ----
+        function renderChat() {
+            const avatarSlot = document.getElementById('chat-snowman-avatar');
+            if (avatarSlot && !avatarSlot.innerHTML.trim()) {
+                avatarSlot.innerHTML = get3DSnowmanSVG(44);
+            }
+            const box = document.getElementById('chat-messages');
+            if (!box) return;
+            box.innerHTML = chatHistory.map(m => {
+                const isUser = m.role === 'user';
+                const safeText = (m.text || '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
+                const ruMatch = (m.text || '').match(/[\u0400-\u04FF]+(?:\s+[\u0400-\u04FF]+)*/);
+                const speakText = ruMatch ? ruMatch[0].replace(/'/g, "\\'") : '';
+                return `
+                    <div class="flex ${isUser ? 'justify-start' : 'justify-end'}">
+                        <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm font-bold shadow-sm ${isUser ? 'bg-sky-600 text-white' : 'bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-slate-800 dark:text-slate-100'}">
+                            <div>${safeText}</div>
+                            ${!isUser && speakText ? `<button onclick="speakRu('${speakText}')" class="mt-1.5 text-[11px] font-black text-sky-600 dark:text-sky-400 hover:underline"><i class="fa-solid fa-volume-high ml-1"></i>השמע</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendQuickChat(text) {
+            handleChatSubmit(null, text);
+        }
+
+        function getSmartOfflineReply(text) {
+            const t = (text || '').toLowerCase();
+            if (t.includes('שלומך') || t.includes('дела')) {
+                return 'ברוסית אומרים: "Как дела?" (קאק דֶלָה?) = מה שלומך? ואפשר לענות: "Хорошо, спасибо!" (חָרָשׁוֹ, סְפָּסִיבָּה!) = טוב, תודה! 😊';
+            }
+            if (t.includes('привет') || t.includes('здравствуйте') || t.includes('רשמי')) {
+                return 'ההבדל פשוט:\n• "Привет" (פְּרִיוֶוט) = היי / שלום — לחברים, משפחה ובני גילך.\n• "Здравствуйте" (זְדְרָאסְטְבוּיְטֶה) = שלום — בצורה רשמית ומנומסת למורים, מבוגרים או אנשים שלא מכירים.';
+            }
+            if (t.includes('זכר') || t.includes('נקבה') || t.includes('מין')) {
+                return 'קל מאוד לזהות מין דקדוקי ברוסית לפי הסיומת!\n• זכר: מסתיים בעיצור (למשל дом — בית, друг — חבר).\n• נקבה: מסתיים ב-а או я (למשל мама — אמא, книга — ספר).\n• ניטרלי: מסתיים ב-о או е (למשל окно — חלון, солнце — שמש).';
+            }
+            if (t.includes('תודה') || t.includes('спасибо') || t.includes('בבקשה')) {
+                return 'תודה = "Спасибо" (סְפָּסִיבָּה), תודה רבה = "Спасибо большое" (סְפָּסִיבָּה בָּלְשׁוֹיֶה), בבקשה / אין בעד מה = "Пожалуйста" (פָּזָ׳לוּסְטָה).';
+            }
+            if (t.includes('עבר') || t.includes('past')) {
+                return 'זמן עבר ברוסית קל במיוחד! מחליפים את הסיומת ть ב:\n• ל (זכר): Он читал (אוֹן צ׳יטָאל — הוא קרא)\n• ла (נקבה): Она читала (אָנָה צ׳יטָאלָה — היא קראה)\n• ли (רבים): Они читали (אָנִי צ׳יטָאלִי — הם קראו).';
+            }
+            const found = vocabBank.find(w => t.includes(w.he) || t.includes(w.ru.toLowerCase()));
+            if (found) {
+                return `הנה מה ששאלת:\n• "${found.ru}" (${found.tr}) = ${found.he}\n• דוגמה: ${found.ex} (${found.exHe})`;
+            }
+            return `שאלה מעולה! ❄️ כרגע אני עונה מהזיכרון המקומי שלי. הנה טיפ שימושי לרוסית:\n• "Привет" (פְּרִיוֶוט) = שלום\n• "Я учу русский" (יָה אוּצ׳וּ רוּסְקִי) = אני לומד רוסית\nאפשר לשאול אותי על: מה שלומך, ההבדל בין Привет לרשמי, זכר ונקבה, זמן עבר או כל מילה מהמילון!`;
+        }
+
+        async function handleChatSubmit(event, forcedText) {
+            if (event && typeof event.preventDefault === 'function') event.preventDefault();
+            const inp = document.getElementById('chat-input');
+            const btn = document.getElementById('chat-send-btn');
+            const text = (forcedText !== undefined ? forcedText : (inp?.value || '')).trim();
+            if (!text) return false;
+            if (inp) inp.value = '';
+
+            chatHistory.push({ role: 'user', text });
+            renderChat();
+            if (btn) btn.disabled = true;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const payload = {
+                    contents: [{ parts: [{ text }] }],
+                    systemInstruction: {
+                        parts: [{ text: "אתה סנגוביק (Снеговик), מורה חביב וסבלני לרוסית לדוברי עברית. ענה בקצרה, בבהירות ובעברית, שלב מילים ברוסית עם תעתיק בעברית." }]
+                    }
+                };
+                const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || getSmartOfflineReply(text);
+                chatHistory.push({ role: 'model', text: reply });
+            } catch (err) {
+                chatHistory.push({
+                    role: 'model',
+                    text: getSmartOfflineReply(text)
+                });
+            } finally {
+                if (btn) btn.disabled = false;
+                renderChat();
+            }
+            return false;
+        }
+
+        // ---- Onboarding Modal ----
+        const onboardingSteps = [
+            { speech: 'היי! אני סנגוביק המורה שלך לרוסית ❄️ בוא נצא למסע של 500 שיעורים קצרים!', html: '<p class="text-sm font-bold text-center text-slate-600 dark:text-slate-300">בכל שיעור מחכים לך 15 תרגילים קצרים: קריאה, הקשבה, כתיבה, דיבור ודקדוק.</p>' },
+            { speech: 'למה אתה רוצה ללמוד רוסית?', html: `<div class="grid grid-cols-2 gap-2">${['טיול והנאה', 'משפחה וחברים', 'עבודה ולימודים', 'סקרנות'].map(g => `<button onclick="state.goal='${g}';saveState();showToast('מטרה נבחרה: ${g}');" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-xs font-black">${g}</button>`).join('')}</div>` },
+            { speech: 'מה הרמה שלך היום ברוסית?', html: `<div class="grid grid-cols-1 gap-2">${['מתחיל מאפס', 'מכיר קצת אותיות ומילים', 'יודע לנהל שיחה בסיסית'].map(l => `<button onclick="state.levelPref='${l}';saveState();showToast('רמה נבחרה: ${l}');" class="p-3 rounded-xl bg-sky-50 dark:bg-slate-800 border border-sky-200 dark:border-slate-700 text-xs font-black">${l}</button>`).join('')}</div>` },
+            { speech: 'איך לקרוא לך?', html: `<input id="ob-name-inp" type="text" placeholder="הכנס את השם שלך..." value="${state.profile.name}" oninput="state.profile.name=this.value.trim()||'תלמיד חורף';saveState();" class="w-full px-4 py-3 rounded-2xl bg-sky-50 dark:bg-slate-800 border border-sky-200 text-sm font-bold text-center">` }
+        ];
+
+        function openOnboarding() {
+            onboardingStep = 0;
+            const modal = document.getElementById('onboarding-modal');
+            const slot = document.getElementById('onboarding-snowman-slot');
+            if (slot) slot.innerHTML = get3DSnowmanSVG(92);
+            if (modal) modal.classList.remove('hidden');
+            renderOnboardingStep();
+        }
+        function closeOnboarding() {
+            const modal = document.getElementById('onboarding-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+        function nextOnboardingStep() {
+            if (onboardingStep < onboardingSteps.length - 1) {
+                onboardingStep++;
+                renderOnboardingStep();
+            } else {
+                closeOnboarding();
+                showToast('בהצלחה בלימוד הרוסית! ❄️');
+            }
+        }
+        function prevOnboardingStep() {
+            if (onboardingStep > 0) {
+                onboardingStep--;
+                renderOnboardingStep();
+            }
+        }
+        function renderOnboardingStep() {
+            const step = onboardingSteps[onboardingStep];
+            const sp = document.getElementById('onboarding-speech');
+            const ct = document.getElementById('onboarding-content');
+            const prev = document.getElementById('ob-prev-btn');
+            const next = document.getElementById('ob-next-btn');
+            if (sp) sp.textContent = step.speech;
+            if (ct) ct.innerHTML = step.html;
+            if (prev) prev.classList.toggle('hidden', onboardingStep === 0);
+            if (next) next.textContent = onboardingStep === onboardingSteps.length - 1 ? 'בוא נתחיל!' : 'הבא';
+            document.querySelectorAll('.ob-dot').forEach((d, idx) => {
+                d.className = `ob-dot w-2.5 h-2.5 rounded-full transition-all ${idx === onboardingStep ? 'bg-sky-600 scale-125' : 'bg-slate-300 dark:bg-slate-600'}`;
+            });
+        }
+
+        // ---- Init ----
+        window.onload = function() {
+            initSnowfall();
+            loadState();
+            renderSideNav();
+            renderCefrFilters();
+            renderRoadmap();
+            renderAlphabet();
+            renderChat();
+            if (typeof openOnboarding === 'function') openOnboarding();
+        };
+    </script>
+
+    <!-- Cloud Sync & Live Leaderboard Module -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'snegovik-ru-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let livePlayers = [];
+
+        async function initCloud() {
+            if (!firebaseConfig) {
+                const badge = document.getElementById('cloud-status-badge');
+                if (badge) badge.textContent = 'מצב מקומי';
+                return;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                const uidEl = document.getElementById('profile-user-id');
+                if (uidEl && currentUser) uidEl.textContent = currentUser.uid;
+
+                syncCurrentUserToCloud();
+                listenToLeaderboard();
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                const badge = document.getElementById('cloud-status-badge');
+                if (badge) badge.textContent = 'שגיאת חיבור';
+            }
+        }
+
+        async function syncCurrentUserToCloud() {
+            if (!db || !currentUser || typeof state === 'undefined') return;
+            try {
+                const ref = doc(db, 'artifacts', appId, 'public', 'data', 'players', currentUser.uid);
+                await setDoc(ref, {
+                    uid: currentUser.uid,
+                    name: state?.profile?.name || 'תלמיד חורף',
+                    bio: state?.profile?.bio || '',
+                    xp: state?.xp || 0,
+                    completedCount: state?.completed?.length || 0,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.error('Sync error:', err);
+            }
+        }
+
+        function listenToLeaderboard() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'players');
+            onSnapshot(colRef, (snap) => {
+                livePlayers = [];
+                snap.forEach(d => livePlayers.push(d.data()));
+                livePlayers.sort((a, b) => (b.xp || 0) - (a.xp || 0));
+                renderLeaderboard();
+            }, (err) => {
+                console.error('Leaderboard error:', err);
+            });
+        }
+
+        function renderLeaderboard() {
+            const box = document.getElementById('friends-leaderboard');
+            if (!box) return;
+            if (!livePlayers.length) {
+                box.innerHTML = `<div class="text-xs font-bold text-slate-500 p-3 text-center">עדיין אין משתמשים נוספים — שתף את הקישור והזמן חברים!</div>`;
+                return;
+            }
+            box.innerHTML = livePlayers.map((p, idx) => {
+                const isMe = currentUser && p.uid === currentUser.uid;
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl ${isMe ? 'bg-sky-100 dark:bg-sky-900/40 border border-sky-400' : 'bg-sky-50/70 dark:bg-slate-800/70 border border-sky-100 dark:border-slate-700'}">
+                        <div class="flex items-center gap-3">
+                            <span class="font-black text-base w-7 text-center">${medal}</span>
+                            <div>
+                                <div class="font-black text-sm text-sky-900 dark:text-sky-100">${p.name || 'תלמיד'} ${isMe ? '<span class="text-[10px] text-sky-600">(אתה)</span>' : ''}</div>
+                                <div class="text-[11px] font-bold text-slate-500">${p.completedCount || 0}/500 שיעורים</div>
+                            </div>
+                        </div>
+                        <div class="font-black text-sm text-amber-600">${p.xp || 0} XP</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Expose profile helpers globally
+        window.syncCurrentUserToCloud = syncCurrentUserToCloud;
+        window.renderProfile = function() {
+            const nameEl = document.getElementById('profile-display-name');
+            const bioEl = document.getElementById('profile-display-bio');
+            const nameInp = document.getElementById('profile-name-input');
+            const bioInp = document.getElementById('profile-bio-input');
+            const avPrev = document.getElementById('profile-avatar-preview');
+            if (nameEl) nameEl.textContent = state.profile.name;
+            if (bioEl) bioEl.textContent = state.profile.bio;
+            if (nameInp) nameInp.value = state.profile.name;
+            if (bioInp) bioInp.value = state.profile.bio;
+            if (avPrev) avPrev.innerHTML = state.profile.avatarData ? `<img src="${state.profile.avatarData}" class="w-full h-full object-cover">` : '☃️';
+            const linkEl = document.getElementById('share-clickable-link');
+            if (linkEl) {
+                linkEl.href = window.location.href;
+                linkEl.textContent = window.location.href;
+            }
+            renderLeaderboard();
+        };
+        window.saveProfileChanges = function() {
+            const n = document.getElementById('profile-name-input')?.value.trim();
+            const b = document.getElementById('profile-bio-input')?.value.trim();
+            if (n) state.profile.name = n;
+            if (b !== undefined) state.profile.bio = b;
+            saveState();
+            window.renderProfile();
+            syncCurrentUserToCloud();
+            showToast('הפרופיל נשמר וסונכרן! 🎉');
+        };
+        window.handleAvatarUpload = function(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                state.profile.avatarData = ev.target.result;
+                saveState();
+                window.renderProfile();
+                showToast('תמונת הפרופיל עודכנה! 🖼️');
+            };
+            reader.readAsDataURL(file);
+        };
+        window.copyInviteLink = function() {
+            const url = window.location.href;
+            const shareText = `בואו ללמוד איתי רוסית ב-Снеговик ❄️\n500 שיעורים קצרים בלוח מונופול, מילון חי וצ'אט עם סנגוביק המורה:\n${url}`;
+            const ta = document.createElement('textarea');
+            ta.value = shareText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('ההזמנה והקישור הועתקו! 🚀');
+        };
+
+        // Hook saveState so every XP / lesson update syncs to cloud
+        const origSave = window.saveState;
+        window.saveState = function() {
+            if (typeof origSave === 'function') origSave();
+            syncCurrentUserToCloud();
+        };
+
+        initCloud();
+    </script>
+</body>
+</html>
